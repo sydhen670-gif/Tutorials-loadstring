@@ -1,0 +1,52 @@
+--// Small Fly Toggle UI
+--// Roblox LocalScript
+
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+
+local Player = Players.LocalPlayer
+local Character = Player.Character or Player.CharacterAdded:Wait()
+local HumanoidRootPart = Character:WaitForChild("HumanoidRootPart")
+
+local flying = false
+local speed = 50
+local bv
+
+-- UI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = game.CoreGui
+
+local Frame = Instance.new("Frame")
+Frame.Parent = ScreenGui
+Frame.Size = UDim2.new(0, 120, 0, 40)
+Frame.Position = UDim2.new(0.02, 0, 0.3, 0)
+Frame.BackgroundColor3 = Color3.fromRGB(20,20,20)
+Frame.BorderSizePixel = 0
+
+local UICorner = Instance.new("UICorner", Frame)
+UICorner.CornerRadius = UDim.new(0,8)
+
+local Button = Instance.new("TextButton")
+Button.Parent = Frame
+Button.Size = UDim2.new(1,0,1,0)
+Button.BackgroundTransparency = 1
+Button.Text = "Fly: OFF"
+Button.TextColor3 = Color3.fromRGB(0,255,170)
+Button.Font = Enum.Font.GothamBold
+Button.TextSize = 16
+
+-- Fly Function
+local function Fly()
+	if flying then
+		bv = Instance.new("BodyVelocity")
+		bv.MaxForce = Vector3.new(999999,999999,999999)
+		bv.Velocity = Vector3.zero
+		bv.Parent = HumanoidRootPart
+
+		RunService:BindToRenderStep("Fly", 0, function()
+			local cam = workspace.CurrentCamera
+			local move = Vector3.zero
+
+			if UIS:IsKeyDown(Enum.KeyCode.W) then
+				move += cam
